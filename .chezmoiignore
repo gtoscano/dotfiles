@@ -4,3 +4,5 @@
 .config/zellij/*.bak*
 .config/ghostty/*.bak*
 .config/fish/*.bak-*
+.atuin/config.default.toml
+.atuin/data

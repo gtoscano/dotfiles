@@ -37,3 +37,9 @@ load_secrets
 
 starship init fish | source
 
+
+# Atuin shell history (Ctrl-R / Up) + atuin-ai (`?` at an empty prompt)
+if status is-interactive; and type -q atuin
+    atuin init fish | source
+    type -q atuin-ai; and atuin-ai init fish | source
+end

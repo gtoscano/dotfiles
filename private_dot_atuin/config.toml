@@ -1,0 +1,29 @@
+# Atuin shell history. Full option list: https://docs.atuin.sh/configuration/config/
+# Lives in ~/.atuin (atuin 18.26+). Generated template: ~/.atuin/config.default.toml
+# Loaded from ~/.config/fish/config.fish (atuin init fish).
+
+## search
+search_mode = "fuzzy"
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "session"   # Up arrow: this shell's history first
+search_mode_shell_up_key_binding = "prefix"
+workspaces = true                              # "workspace" filter = current git repo
+
+## UI
+style = "compact"
+inline_height = 20
+show_preview = true
+show_help = true
+enter_accept = false     # Enter puts the command on the prompt; Tab too
+
+## privacy: never record commands matching these
+secrets_filter = true
+history_filter = [
+  "BW_SESSION",
+  "(?i)(api_?key|token|secret|passw(or)?d)=",
+  "^bw unlock",
+]
+
+## sync (not used: local-only for now)
+auto_sync = false
+update_check = false

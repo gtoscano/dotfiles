@@ -1,0 +1,12 @@
+# atuin-ai-server for atuin-ai. Listens on localhost only (8080 is taken on this box).
+services:
+  atuin-ai-server:
+    image: ghcr.io/atuinsh/atuin-ai-server:latest
+    container_name: atuin-ai-server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8095:8080"
+    volumes:
+      - ./config.toml:/etc/atuin-ai/config.toml:ro
+    extra_hosts:
+      - "gpuccino:100.127.117.17"   # Tailscale IP; Docker can't use MagicDNS

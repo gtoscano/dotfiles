@@ -1,0 +1,17 @@
+# atuin-ai-server: bridges the atuin-ai shell agent (`?` at an empty fish prompt)
+# to the vLLM server on gpuccino (tailnet). Start: cd ~/.config/atuin-ai-server && docker compose up -d
+# Upstream example: https://github.com/atuinsh/atuin-ai/blob/main/server/config.example.toml
+port = 8080
+
+# vLLM, no auth. `gpuccino` is mapped to its tailnet IP via extra_hosts in compose.yaml.
+endpoint = "http://gpuccino:8355/v1"
+default_model = "qwen"
+
+[request.body]
+stream_options = { include_usage = true }
+
+[[models]]
+alias = "qwen"
+name = "Qwen4 35B-A3B"
+description = "Qwen4-35B-A3B-FP8 on gpuccino (vLLM)"
+model = "Qwen/Qwen4-35B-A3B-FP8"
