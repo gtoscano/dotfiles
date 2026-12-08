@@ -1,7 +1,5 @@
 # General
 # abbr v "nvim $(fzf)"
-abbr l "ls -lAhF"
-abbr la "ls -laF"
 
 # Directory Navigation
 abbr dc "cd"

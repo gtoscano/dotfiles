@@ -28,7 +28,7 @@ else if type -q batcat
 end
 
 set -gx FZF_DEFAULT_OPTS "--height=40% --layout=reverse --border --info=inline --cycle --bind=ctrl-/:toggle-preview"
-set -gx FZF_CTRL_T_OPTS "--preview 'test -d {} && eza --tree --level=2 --color=always {} || $bat_cmd {}'"
-set -gx FZF_ALT_C_OPTS "--preview 'eza --tree --level=2 --color=always {}'"
+set -gx FZF_CTRL_T_OPTS "--preview 'test -d {} && eza --tree --level=2 --color=always --icons=always {} || $bat_cmd {}'"
+set -gx FZF_ALT_C_OPTS "--preview 'eza --tree --level=2 --color=always --icons=always {}'"
 
 fzf --fish | source
