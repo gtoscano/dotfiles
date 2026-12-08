@@ -27,7 +27,7 @@ end
 test -f ~/.fzf.fish; and source ~/.fzf.fish
 
 if type -q zoxide
-    zoxide init fish | source
+    zoxide init fish --cmd cd | source   # smart cd (cdi = picker); plain paths still win
     bind \cz 'set dir (zoxide query --interactive); and test -n "$dir"; and cd "$dir"'
 end
 
